@@ -1,0 +1,33 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-title>Cadastro</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-item>
+    <ion-input placeholder="Nome" [(ngModel)]="nome"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-input placeholder="Tipo (F/C)" [(ngModel)]="tipo"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-input placeholder="Endereço" [(ngModel)]="endereco"></ion-input>
+  </ion-item>
+
+  <ion-button expand="full" (click)="cadastrar()">Cadastrar</ion-button>
+
+  <ion-list>
+    <ion-item *ngFor="let item of listaCadastros; let i = index">
+      {{item.nome}} - {{item.tipo}}
+      <ion-button color="danger" (click)="excluir(i)">Excluir</ion-button>
+    </ion-item>
+  </ion-list>
+
+  <ion-button expand="full" routerLink="/menu">Voltar</ion-button>
+
+</ion-content>
+
